@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112328-931B-MbirikaSchraderSpilkerC32AssociatedPellGcdEntryPoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(Q_n)_{n\\ge 0}$ be the associated Pell sequence\n$$\nQ_0=Q_1=1,\\qquad Q_{n+2}=2Q_{n+1}+Q_n\\quad(n\\ge 0).\n$$\nFor a prime $p$, the entry point (rank of apparition) $e_Q(p)$ is the least positive index $r$ such that $p\\mid Q_r$, when such an index exists.\n\nIs the following biconditional true for every positive integer $k$?\n$$\n\\gcd(Q_k,k)>1\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,p\\ \\text{prime with }p\\mid k\\text{ and }e_Q(p)\\text{ defined and dividing }k.\n$$",
+          "title": "Mbirika–Schrader–Spilker Conjecture 32 on Associated Pell Numbers and Entry Points",
+          "value": "The conjecture tests whether first zero indices modulo primes detect when an associated Pell term shares a prime factor with its index."
+        },
+        "zh": {
+          "statement": "设 $(Q_n)_{n\\ge 0}$ 为伴随佩尔数列，定义为\n$$\nQ_0=Q_1=1,\\qquad Q_{n+2}=2Q_{n+1}+Q_n\\quad(n\\ge 0).\n$$\n对素数 $p$，若存在满足 $p\\mid Q_r$ 的正整数 $r$，则把最小的此类 $r$ 称为 $p$ 在该数列中的入点（出现秩），记作 $e_Q(p)$。\n\n以下等价关系对每个正整数 $k$ 都成立吗？\n$$\n\\gcd(Q_k,k)>1\n\\quad\\Longleftrightarrow\\quad\n\\text{存在素数 }p\\text{，使得 }p\\mid k\\text{，且 }e_Q(p)\\text{ 存在并整除 }k.\n$$",
+          "title": "Mbirika–Schrader–Spilker 猜想 32：伴随佩尔数与入点",
+          "value": "此猜想考察能否用数列模素数的首个零项下标，判断伴随佩尔数是否与其下标有公共素因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "aBa Mbirika",
+          "Janee Schrader",
+          "Jürgen Spilker"
+        ],
+        "locator": "§6.2, Conjecture 32, printed and PDF p. 22, after the definition of the entry point.",
+        "path": "README.md",
+        "prior_credit": "Mbirika, Schrader and Spilker state the biconditional as Conjecture 32 and illustrate it at $k=21$. TrureTuring refutes the universal statement at $k=12$ with $p=3$ and $e_Q(3)=2$ in the cited fixed Lean declaration.",
+        "revision": "fb8d09471c463b98616d237a7431915dcc955343",
+        "sha256": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7"
+      },
+      "state": "preparing",
+      "target_digest": "e74d2ae24111145b2c73dcc3d56ab7edc3df947d43bc06e15c1ad7fbe90caae3"
+    }
+  }
 }
