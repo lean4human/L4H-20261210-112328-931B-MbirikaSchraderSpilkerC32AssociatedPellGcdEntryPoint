@@ -24,6 +24,30 @@
           "value": "此猜想考察能否用数列模素数的首个零项下标，判断伴随佩尔数是否与其下标有公共素因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence includes index zero. The claim starts at k = 1, where the gcd is one and no prime divides one. A prime without a positive divisible term supplies no entry-point witness.",
+        "correspondence": {
+          "conclusion": "The assertion equates the strict inequality gcd(Q_k,k) > 1 with the existence of a qualifying prime whose associated Pell entry point divides k.",
+          "correspondence": "The recurrence is reindexed by two. The target expresses a defined entry point by a positive divisible index and excludes each smaller positive candidate before requiring that index to divide k.",
+          "definitions": "Definition 3 fixes Q at one for indices zero and one. The entry-point paragraph defines the least positive index of a term divisible by the given prime.",
+          "hypotheses": "The outer index k is a natural number at least one. A right-side witness p is prime, divides k, and has an associated Pell entry point.",
+          "reviewer": "site-review-FeQV7Kx_cMfjoy4bMmgneDrdleYKsPY267dPc9_R-iA",
+          "scope": "Question 31 asks for exact gcd closed forms. Conjecture 32 is the associated Pell biconditional, and the paper illustrates it at k = 21. The TrureTuring refutation receives separate credit.",
+          "source_statement": "The statement is the universal biconditional of Conjecture 32 in the 2023 journal version, §6.2, printed and PDF page 22."
+        },
+        "dependencies": "The target uses Mathlib for natural-number gcd, primality and divisibility. Its recurrence is local, and the separate solution imports a fixed TrureTuring result.",
+        "domains": "Sequence indices and values, gcd arguments, prime witnesses, and candidate entry points are natural numbers. The outer index and entry-point witnesses must be positive.",
+        "evidence": {
+          "audit_sha256": "c90876f7cbe8b8446996d1248a649227d29a9e464be1866c158e0a5ad362d930",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0db010e69193723fc50656264f7983289c8809a989ebd9be9421ffc454ed4652"
+        },
+        "nonvacuity": "The journal example at k = 21 has gcd seven and a witnessing prime seven with entry point three. The fixed refutation at k = 12 has a true right side and a false left side.",
+        "preparer": "site-publication-fb8d09471c463b98616d237a7431915dcc955343",
+        "reviewer": "site-review-FeQV7Kx_cMfjoy4bMmgneDrdleYKsPY267dPc9_R-iA",
+        "source_sha256": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7",
+        "target_digest": "e74d2ae24111145b2c73dcc3d56ab7edc3df947d43bc06e15c1ad7fbe90caae3"
+      },
       "source": {
         "authors": [
           "aBa Mbirika",
@@ -36,7 +60,7 @@
         "revision": "fb8d09471c463b98616d237a7431915dcc955343",
         "sha256": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e74d2ae24111145b2c73dcc3d56ab7edc3df947d43bc06e15c1ad7fbe90caae3"
     }
   }
