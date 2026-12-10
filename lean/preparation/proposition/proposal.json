@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(Q_n)_{n\\ge 0}$ be the associated Pell sequence\n$$\nQ_0=Q_1=1,\\qquad Q_{n+2}=2Q_{n+1}+Q_n\\quad(n\\ge 0).\n$$",
+      "id": "associated-pell-sequence",
+      "lean_fragment": "def mbirikaAssociatedPell : Nat -> Nat\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * mbirikaAssociatedPell (n + 1) + mbirikaAssociatedPell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, the entry point (rank of apparition) $e_Q(p)$ is the least positive index $r$ such that $p\\mid Q_r$, when such an index exists.",
+      "id": "least-positive-entry-point",
+      "lean_fragment": "∃ r : ℕ,\n      0 < r ∧ p ∣ mbirikaAssociatedPell r ∧\n        (∀ s : ℕ, 0 < s → s < r → ¬ p ∣ mbirikaAssociatedPell s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $k$ ranges over all positive integers. A prime with no entry point in the associated Pell sequence cannot witness the right-hand side.",
+      "id": "positive-index-and-eligible-primes",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n  (1 < Nat.gcd (mbirikaAssociatedPell k) k ↔\n    ∃ p : ℕ, p.Prime ∧ p ∣ k ∧ ∃ r : ℕ,\n      0 < r ∧ p ∣ mbirikaAssociatedPell r ∧\n        (∀ s : ℕ, 0 < s → s < r → ¬ p ∣ mbirikaAssociatedPell s) ∧ r ∣ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following biconditional true for every positive integer $k$?\n$$\n\\gcd(Q_k,k)>1\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,p\\ \\text{prime with }p\\mid k\\text{ and }e_Q(p)\\text{ defined and dividing }k.\n$$",
+      "id": "gcd-entry-point-biconditional",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n  (1 < Nat.gcd (mbirikaAssociatedPell k) k ↔\n    ∃ p : ℕ, p.Prime ∧ p ∣ k ∧ ∃ r : ℕ,\n      0 < r ∧ p ∣ mbirikaAssociatedPell r ∧\n        (∀ s : ℕ, 0 < s → s < r → ¬ p ∣ mbirikaAssociatedPell s) ∧ r ∣ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb8d09471c463b98616d237a7431915dcc955343",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records the full biconditional for every positive index, with the entry point represented by its least positive witness. The separately cited fixed result gives a counterexample at k = 12.",
+      "credit": "aBa Mbirika, Janee Schrader and Jürgen Spilker stated Conjecture 32 and its example at k = 21 in the 2023 journal article. The fixed TrureTuring declaration supplies the refutation at k = 12.",
+      "motivation": "Question 31 asks for exact term-index gcd values. Conjecture 32 asks whether entry points of prime divisors detect a nontrivial gcd in the associated Pell sequence.",
+      "statement": "Let $(Q_n)_{n\\ge 0}$ be the associated Pell sequence\n$$\nQ_0=Q_1=1,\\qquad Q_{n+2}=2Q_{n+1}+Q_n\\quad(n\\ge 0).\n$$\nFor a prime $p$, the entry point (rank of apparition) $e_Q(p)$ is the least positive index $r$ such that $p\\mid Q_r$, when such an index exists.\n\nIs the following biconditional true for every positive integer $k$?\n$$\n\\gcd(Q_k,k)>1\n\\quad\\Longleftrightarrow\\quad\n\\exists\\,p\\ \\text{prime with }p\\mid k\\text{ and }e_Q(p)\\text{ defined and dividing }k.\n$$",
+      "title": "Mbirika–Schrader–Spilker Conjecture 32 on Associated Pell Numbers and Entry Points"
+    },
+    "zh": {
+      "contribution": "冻结命题保留对所有正下标的双向等价，以最小正下标见证表达入点。另行引用的固定声明以 k = 12 否证整条全称命题。",
+      "credit": "aBa Mbirika、Janee Schrader 与 Jürgen Spilker 在 2023 年期刊版提出猜想 32 并给出 k = 21 的例子。k = 12 的否证归于所引 TrureTuring 固定声明。",
+      "motivation": "第 31 题求数列项与下标的最大公因数闭式，猜想 32 则询问伴随佩尔数列中，素因子的入点能否判别该最大公因数是否大于 1。",
+      "statement": "设 $(Q_n)_{n\\ge 0}$ 为伴随佩尔数列，定义为\n$$\nQ_0=Q_1=1,\\qquad Q_{n+2}=2Q_{n+1}+Q_n\\quad(n\\ge 0).\n$$\n对素数 $p$，若存在满足 $p\\mid Q_r$ 的正整数 $r$，则把最小的此类 $r$ 称为 $p$ 在该数列中的入点（出现秩），记作 $e_Q(p)$。\n\n以下等价关系对每个正整数 $k$ 都成立吗？\n$$\n\\gcd(Q_k,k)>1\n\\quad\\Longleftrightarrow\\quad\n\\text{存在素数 }p\\text{，使得 }p\\mid k\\text{，且 }e_Q(p)\\text{ 存在并整除 }k.\n$$",
+      "title": "Mbirika–Schrader–Spilker 猜想 32：伴随佩尔数与入点"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112328-931B-MbirikaSchraderSpilkerC32AssociatedPellGcdEntryPoint",
+  "review_scope": {
+    "boundary_cases": "The sequence includes index zero. The claim starts at k = 1, where the gcd is one and no prime divides one. A prime without a positive divisible term supplies no entry-point witness.",
+    "correspondence": {
+      "conclusion": "The assertion equates the strict inequality gcd(Q_k,k) > 1 with the existence of a qualifying prime whose associated Pell entry point divides k.",
+      "correspondence": "The recurrence is reindexed by two. The target expresses a defined entry point by a positive divisible index and excludes each smaller positive candidate before requiring that index to divide k.",
+      "definitions": "Definition 3 fixes Q at one for indices zero and one. The entry-point paragraph defines the least positive index of a term divisible by the given prime.",
+      "hypotheses": "The outer index k is a natural number at least one. A right-side witness p is prime, divides k, and has an associated Pell entry point.",
+      "reviewer": "site-review-FeQV7Kx_cMfjoy4bMmgneDrdleYKsPY267dPc9_R-iA",
+      "scope": "Question 31 asks for exact gcd closed forms. Conjecture 32 is the associated Pell biconditional, and the paper illustrates it at k = 21. The TrureTuring refutation receives separate credit.",
+      "source_statement": "The statement is the universal biconditional of Conjecture 32 in the 2023 journal version, §6.2, printed and PDF page 22."
+    },
+    "dependencies": "The target uses Mathlib for natural-number gcd, primality and divisibility. Its recurrence is local, and the separate solution imports a fixed TrureTuring result.",
+    "domains": "Sequence indices and values, gcd arguments, prime witnesses, and candidate entry points are natural numbers. The outer index and entry-point witnesses must be positive.",
+    "nonvacuity": "The journal example at k = 21 has gcd seven and a witnessing prime seven with entry point three. The fixed refutation at k = 12 has a true right side and a false left side.",
+    "preparer": "site-publication-fb8d09471c463b98616d237a7431915dcc955343",
+    "reviewer": "site-review-FeQV7Kx_cMfjoy4bMmgneDrdleYKsPY267dPc9_R-iA",
+    "source_sha256": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7",
+    "target_digest": "e74d2ae24111145b2c73dcc3d56ab7edc3df947d43bc06e15c1ad7fbe90caae3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "aBa Mbirika",
+      "Janee Schrader",
+      "Jürgen Spilker"
+    ],
+    "locator": "§6.2, Conjecture 32, printed and PDF p. 22, after the definition of the entry point.",
+    "path": "README.md",
+    "prior_credit": "Mbirika, Schrader and Spilker state the biconditional as Conjecture 32 and illustrate it at $k=21$. TrureTuring refutes the universal statement at $k=12$ with $p=3$ and $e_Q(3)=2$ in the cited fixed Lean declaration.",
+    "revision": "fb8d09471c463b98616d237a7431915dcc955343",
+    "sha256": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7"
+  },
+  "source_digest": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7",
+  "sources": {
+    "README.md": {
+      "sha256": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The associated Pell sequence in Definition 3. -/\ndef mbirikaAssociatedPell : Nat -> Nat\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * mbirikaAssociatedPell (n + 1) + mbirikaAssociatedPell n\n\n/-- Conjecture 32 with the entry point expressed as a least positive index. -/\ndef wishpool_target_prop : Prop := ∀ k : ℕ, 1 ≤ k →\n  (1 < Nat.gcd (mbirikaAssociatedPell k) k ↔\n    ∃ p : ℕ, p.Prime ∧ p ∣ k ∧ ∃ r : ℕ,\n      0 < r ∧ p ∣ mbirikaAssociatedPell r ∧\n        (∀ s : ℕ, 0 < s → s < r → ¬ p ∣ mbirikaAssociatedPell s) ∧ r ∣ k)\n",
+    "state": "preparing",
+    "target_digest": "e74d2ae24111145b2c73dcc3d56ab7edc3df947d43bc06e15c1ad7fbe90caae3"
+  },
+  "target_id": "proposition"
+}

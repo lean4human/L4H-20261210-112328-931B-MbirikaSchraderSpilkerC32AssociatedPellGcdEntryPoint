@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The branches cover zero and one explicitly. The first recursive branch is at n = 0 and yields Q_2 = 3.",
+      "clause": "associated-pell-sequence",
+      "conclusion": "This definition supplies the same associated Pell term at every index used on the gcd side and in the divisibility tests on the entry-point side.",
+      "definitions": "The two base equations both return one. The recursive equation has coefficient two on the term at n + 1 and coefficient one on the term at n.",
+      "dependencies": "The recursive constant is defined in the frozen file over Nat. Its target statement only imports Mathlib and uses no upstream theorem.",
+      "hypotheses": "The base values cover indices zero and one, and the recursive branch uses an unrestricted natural parameter n for the remaining indices.",
+      "nonvacuity": "The recurrence defines concrete terms and agrees with the supplied examples of the indexed sequence, including the paper’s associated Pell example.",
+      "quantifiers": "The recurrence applies for every n ≥ 0 after shifting the displayed formula in Definition 3 by two indices.",
+      "scope_and_credit": "Use the journal authors’ Definition 3 on page 4. Remark 4 identifies the authors’ convention for the associated Pell sequence A001333.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded by 0 < r and 0 < s. A prime with no positive divisible term cannot satisfy the existential witness condition.",
+      "clause": "least-positive-entry-point",
+      "conclusion": "The local fragment gives exactly the least-positive-index condition. The enclosing conclusion separately requires that this r divide k.",
+      "definitions": "The least positive index with a p-divisible term is encoded as r > 0, p dividing Q_r, and the failure of divisibility at all smaller positive s.",
+      "dependencies": "This clause only needs natural order, divisibility and the locally defined Q. Minimality is expressed directly without a choice operator.",
+      "hypotheses": "The enclosing existential binds p as a natural prime. Entry-point existence means there is an r satisfying positivity, divisibility and minimality.",
+      "nonvacuity": "The authors give prime seven with entry point three in the k = 21 example, so the least-positive-index conditions occur for an actual prime.",
+      "quantifiers": "For a prime p, the witness r is existential. The subordinate universal s ranges over positive natural numbers strictly smaller than r.",
+      "scope_and_credit": "The definition is the paragraph immediately before Conjecture 32 on page 22. Its specialization from S to Q is the one used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes k = 1, whose gcd is one and which has no prime divisor. The domain excludes k = 0 as in the source context.",
+      "clause": "positive-index-and-eligible-primes",
+      "conclusion": "Both sides are tested at the same positive k. The formal existential makes a missing entry point ineligible to witness the right side.",
+      "definitions": "The right side quantifies a prime p and a natural r witnessing its entry point in the fixed associated Pell sequence.",
+      "dependencies": "Nat.gcd and Nat.Prime provide the arithmetic vocabulary. Positivity and the nested divisibility predicates are written directly in the frozen statement.",
+      "hypotheses": "The only outer assumption is positivity of k. The natural prime and its defined entry point enter as requirements on a right-hand witness.",
+      "nonvacuity": "The antecedent 1 ≤ k is realized, including at the source’s k = 21, and the right side has a prime witness at that index.",
+      "quantifiers": "The outer quantifier covers every natural k and explicitly imposes 1 ≤ k before stating the biconditional. The witnesses are local to a given k.",
+      "scope_and_credit": "The range for k follows the setup in Question 31 and the immediately following conjecture. The request covers the associated Pell conjecture only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gcd exactly one fails the left side. An absent entry point fails the corresponding witness condition. Cases with k = 1 remain within the quantifier.",
+      "clause": "gcd-entry-point-biconditional",
+      "conclusion": "Lean’s iff preserves both implications in the printed claim. The right-side conclusion requires r dividing k, with r the entry point of the same p.",
+      "definitions": "The left side uses natural-number gcd and strict comparison with one. The right side tests primality and the two indicated divisibilities of k.",
+      "dependencies": "The proposition uses the local recurrence, natural gcd, primality and divisibility. The fixed upstream result is a separate citation for the negation.",
+      "hypotheses": "The biconditional uses only positive k as its outer hypothesis. The right side adds p.Prime, p dividing k, and a defined entry point dividing k.",
+      "nonvacuity": "The source’s k = 21 illustrates both sides. The independent fixed refutation instantiates k = 12, where the right side holds and the left side fails.",
+      "quantifiers": "The biconditional is under the universal positive k. Its right side requires an existential prime p and that prime’s least positive index r.",
+      "scope_and_credit": "The biconditional and k = 21 example are due to the journal authors. The refutation of the reverse implication is the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0db010e69193723fc50656264f7983289c8809a989ebd9be9421ffc454ed4652",
+  "repository": "lean4human/L4H-20261210-112328-931B-MbirikaSchraderSpilkerC32AssociatedPellGcdEntryPoint",
+  "reviewer_operation": "site-review-FeQV7Kx_cMfjoy4bMmgneDrdleYKsPY267dPc9_R-iA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition 3 and Remark 4 on page 4 fix the associated Pell recurrence and initial values. The discussion on page 22 fixes positive k and defines the least positive entry point for a prime. The frozen text and Lean retain the full if-and-only-if in Conjecture 32, with entry-point existence expressed by a least-index witness. Question 31 seeks exact gcd values and is outside this target. The paper illustrates the conjecture at k = 21, and the fixed TrureTuring result supplies the separate refutation at k = 12.",
+  "source_digest": "bad74007cebe493aa4b20dd9d18b9226595e391bef2bb6a825b228a3f4041eb7",
+  "target_id": "proposition"
+}
